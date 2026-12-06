@@ -19,7 +19,7 @@ import streamlit as st
 
 st.set_page_config(
     page_title="PurpleLoop · Detection Engineering Validator",
-    page_icon="🟣",
+    page_icon="🟠",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -30,78 +30,78 @@ st.set_page_config(
 CSS = """<style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 :root{
-  --bg0:#0a0614; --bg1:#120b22; --surf:#1a1132; --surf2:#231743; --line:#372760;
-  --ink:#ece7fb; --mut:#a79ac9; --dim:#7d70a8;
-  --purple:#8b5cf6; --violet:#a855f7; --magenta:#e879f9; --hot:#d946ef;
+  --bg0:#0c0a08; --bg1:#14110d; --surf:#1d1812; --surf2:#282119; --line:#3f3324;
+  --ink:#f5eee0; --mut:#bfae94; --dim:#9a8a72;
+  --purple:#f59e0b; --violet:#f97316; --magenta:#fb923c; --hot:#ea580c;
   --cyan:#22d3ee; --green:#34d399; --amber:#fbbf24; --red:#fb7185; --blue:#60a5fa;
 }
 html,body,[data-testid="stAppViewContainer"]{background:var(--bg0)!important;color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;}
 [data-testid="stAppViewContainer"]{background:
-  radial-gradient(1100px 520px at 12% -6%, rgba(139,92,246,.20), transparent 60%),
-  radial-gradient(900px 480px at 88% 4%, rgba(217,70,239,.13), transparent 60%),
+  radial-gradient(1100px 520px at 12% -6%, rgba(245,158,11,.20), transparent 60%),
+  radial-gradient(900px 480px at 88% 4%, rgba(234,88,12,.13), transparent 60%),
   radial-gradient(760px 620px at 55% 110%, rgba(34,211,238,.07), transparent 60%),
-  linear-gradient(180deg,#0a0614 0%,#0d0819 55%,#0a0614 100%)!important;}
+  linear-gradient(180deg,#0c0a08 0%,#0f0d0a 55%,#0c0a08 100%)!important;}
 [data-testid="stAppViewContainer"]::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");}
 [data-testid="stHeader"]{background:transparent!important;}
-[data-testid="stDecoration"]{background:linear-gradient(90deg,#7c3aed,#d946ef,#22d3ee)!important;height:3px;}
+[data-testid="stDecoration"]{background:linear-gradient(90deg,#d97706,#ea580c,#22d3ee)!important;height:3px;}
 [data-testid="stToolbar"]{display:none!important;}
 #MainMenu,footer{visibility:hidden;}
 .block-container{padding-top:1.1rem;padding-bottom:3rem;max-width:1500px;position:relative;z-index:1;}
-[data-testid="stSidebar"]{background:linear-gradient(180deg,#140c26,#0e0819)!important;border-right:1px solid var(--line);}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#17130e,#0e0c09)!important;border-right:1px solid var(--line);}
 [data-testid="stSidebar"] *{color:var(--ink);}
 [data-testid="stSidebar"] .stMarkdown p{color:var(--mut);}
 h1,h2,h3{color:var(--ink)!important;font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.01em;}
 p,li,span,div{font-family:inherit;}
 [data-testid="stCaptionContainer"],.stCaption{color:var(--mut)!important;}
-::selection{background:#d946ef55;}
-*{scrollbar-width:thin;scrollbar-color:#7c3aed #140c26;}
+::selection{background:#ea580c55;}
+*{scrollbar-width:thin;scrollbar-color:#d97706 #17130e;}
 ::-webkit-scrollbar{width:10px;height:10px;}
-::-webkit-scrollbar-track{background:#140c26;border-radius:8px;}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7c3aed,#d946ef);border-radius:8px;border:2px solid #140c26;}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#a855f7,#e879f9);}
-[data-testid="stBaseButton-primary"]{background:linear-gradient(135deg,#7c3aed,#d946ef)!important;border:none!important;color:#fff!important;font-weight:600!important;border-radius:10px!important;box-shadow:0 4px 18px rgba(168,85,247,.35);transition:all .18s;}
-[data-testid="stBaseButton-primary"]:hover{box-shadow:0 6px 26px rgba(217,70,239,.55);transform:translateY(-1px);}
-[data-testid="stBaseButton-primary"]:disabled{background:#332357!important;color:#8d7fb5!important;box-shadow:none;}
-[data-testid="stBaseButton-secondary"],.stDownloadButton button{background:#221643!important;border:1px solid #4b3585!important;color:#d9cdf6!important;border-radius:10px!important;font-weight:500!important;transition:all .18s;}
-[data-testid="stBaseButton-secondary"]:hover,.stDownloadButton button:hover{border-color:var(--magenta)!important;color:#fff!important;box-shadow:0 0 14px rgba(232,121,249,.25);}
+::-webkit-scrollbar-track{background:#17130e;border-radius:8px;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d97706,#ea580c);border-radius:8px;border:2px solid #17130e;}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#f97316,#fb923c);}
+[data-testid="stBaseButton-primary"]{background:linear-gradient(135deg,#d97706,#ea580c)!important;border:none!important;color:#fff!important;font-weight:600!important;border-radius:10px!important;box-shadow:0 4px 18px rgba(249,115,22,.35);transition:all .18s;}
+[data-testid="stBaseButton-primary"]:hover{box-shadow:0 6px 26px rgba(234,88,12,.55);transform:translateY(-1px);}
+[data-testid="stBaseButton-primary"]:disabled{background:#3b2f20!important;color:#9a8a72!important;box-shadow:none;}
+[data-testid="stBaseButton-secondary"],.stDownloadButton button{background:#272018!important;border:1px solid #5c4830!important;color:#eadfca!important;border-radius:10px!important;font-weight:500!important;transition:all .18s;}
+[data-testid="stBaseButton-secondary"]:hover,.stDownloadButton button:hover{border-color:var(--magenta)!important;color:#fff!important;box-shadow:0 0 14px rgba(251,146,60,.25);}
 [data-testid="stBaseButton-secondary"]:disabled{opacity:.4;}
-[data-baseweb="tab-list"]{gap:6px;background:#160e2b;border:1px solid var(--line);border-radius:14px;padding:6px;flex-wrap:wrap;}
+[data-baseweb="tab-list"]{gap:6px;background:#1a1510;border:1px solid var(--line);border-radius:14px;padding:6px;flex-wrap:wrap;}
 [data-baseweb="tab"]{background:transparent!important;border-radius:9px!important;color:var(--mut)!important;font-weight:600;height:auto!important;padding:9px 15px!important;}
-[data-baseweb="tab"]:hover{color:var(--ink)!important;background:#241847!important;}
-[aria-selected="true"][data-baseweb="tab"]{background:linear-gradient(135deg,#3b2373,#5b2d91)!important;color:#fff!important;box-shadow:0 2px 12px rgba(139,92,246,.35);}
+[data-baseweb="tab"]:hover{color:var(--ink)!important;background:#2d251b!important;}
+[aria-selected="true"][data-baseweb="tab"]{background:linear-gradient(135deg,#6b3f0f,#8a4b0f)!important;color:#fff!important;box-shadow:0 2px 12px rgba(245,158,11,.35);}
 [data-baseweb="tab-highlight"],[data-baseweb="tab-border"]{display:none!important;}
-[data-baseweb="select"]>div{background:#1c1236!important;border-color:#4b3585!important;color:var(--ink)!important;border-radius:10px!important;}
+[data-baseweb="select"]>div{background:#201b15!important;border-color:#5c4830!important;color:var(--ink)!important;border-radius:10px!important;}
 [data-baseweb="select"] svg{fill:var(--magenta)!important;}
-[data-baseweb="popover"]{background:#1c1236!important;border:1px solid #4b3585!important;border-radius:12px!important;}
-[data-baseweb="menu"]{background:#1c1236!important;}
+[data-baseweb="popover"]{background:#201b15!important;border:1px solid #5c4830!important;border-radius:12px!important;}
+[data-baseweb="menu"]{background:#201b15!important;}
 [data-baseweb="menu"] li{color:var(--ink)!important;}
-[data-baseweb="menu"] li:hover{background:#31205c!important;}
-[data-baseweb="input"],[data-baseweb="textarea"]{background:#1c1236!important;border-color:#4b3585!important;border-radius:10px!important;}
+[data-baseweb="menu"] li:hover{background:#3b2f20!important;}
+[data-baseweb="input"],[data-baseweb="textarea"]{background:#201b15!important;border-color:#5c4830!important;border-radius:10px!important;}
 [data-baseweb="input"] input,[data-baseweb="textarea"] textarea{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;}
-[data-baseweb="slider"]>div{background:#3b2a63!important;}
-[data-baseweb="slider"]>div>div{background:linear-gradient(90deg,#8b5cf6,#d946ef)!important;}
-[data-baseweb="slider"] [role="slider"]{background:#e879f9!important;border:3px solid #7c3aed!important;box-shadow:0 0 10px rgba(232,121,249,.6);}
-[data-testid="stToggle"] [aria-checked="true"]{background:#8b5cf6!important;}
-[data-testid="stToggle"] [aria-checked="true"]>div{background:#e879f9!important;}
-[data-testid="stToggle"] [aria-checked="false"]{background:#3b2a63!important;}
+[data-baseweb="slider"]>div{background:#4a3b28!important;}
+[data-baseweb="slider"]>div>div{background:linear-gradient(90deg,#f59e0b,#ea580c)!important;}
+[data-baseweb="slider"] [role="slider"]{background:#fb923c!important;border:3px solid #d97706!important;box-shadow:0 0 10px rgba(251,146,60,.6);}
+[data-testid="stToggle"] [aria-checked="true"]{background:#f59e0b!important;}
+[data-testid="stToggle"] [aria-checked="true"]>div{background:#fb923c!important;}
+[data-testid="stToggle"] [aria-checked="false"]{background:#4a3b28!important;}
 [data-testid="stToggle"] label p{color:var(--mut)!important;font-size:.85rem;}
-[data-testid="stExpander"] details{background:#181030!important;border:1px solid var(--line)!important;border-radius:12px!important;}
+[data-testid="stExpander"] details{background:#1c1712!important;border:1px solid var(--line)!important;border-radius:12px!important;}
 [data-testid="stExpander"] summary{color:var(--ink)!important;font-weight:600;}
 [data-testid="stExpander"] summary:hover{color:var(--magenta)!important;}
 [data-testid="stAlert"]{border-radius:12px;border:1px solid var(--line);}
-[data-testid="stProgress"]>div>div{background:#241847!important;}
-[data-testid="stProgress"]>div>div>div{background:linear-gradient(90deg,#8b5cf6,#e879f9,#22d3ee)!important;}
-[data-testid="stToast"]{background:#221643!important;border:1px solid #6d4bb8!important;color:var(--ink)!important;border-radius:12px!important;}
+[data-testid="stProgress"]>div>div{background:#2d251b!important;}
+[data-testid="stProgress"]>div>div>div{background:linear-gradient(90deg,#f59e0b,#fb923c,#22d3ee)!important;}
+[data-testid="stToast"]{background:#272018!important;border:1px solid #8a6a38!important;color:var(--ink)!important;border-radius:12px!important;}
 [data-testid="stWidgetLabel"] p{color:var(--mut)!important;font-size:.83rem!important;font-weight:600;letter-spacing:.02em;}
 hr{border-color:var(--line)!important;}
 .wordmark{font-size:2.15rem;font-weight:700;letter-spacing:-.02em;line-height:1.05;
-  background:linear-gradient(92deg,#c4b5fd 0%,#e879f9 45%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  background:linear-gradient(92deg,#fcd34d 0%,#fb923c 45%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .tagline{color:var(--mut);font-size:.92rem;margin-top:2px;}
 .hero-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);background:#1c1236;color:var(--mut);white-space:nowrap;}
-.chip.purple{border-color:#8b5cf688;color:#c4b5fd;background:#8b5cf61a;}
-.chip.magenta{border-color:#e879f988;color:#f5d0fe;background:#d946ef1a;}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.04em;border:1px solid var(--line);background:#201b15;color:var(--mut);white-space:nowrap;}
+.chip.purple{border-color:#f59e0b88;color:#fcd34d;background:#f59e0b1a;}
+.chip.magenta{border-color:#fb923c88;color:#fed7aa;background:#ea580c1a;}
 .chip.cyan{border-color:#22d3ee66;color:#a5f3fc;background:#22d3ee12;}
 .chip.green{border-color:#34d39966;color:#a7f3d0;background:#34d39912;}
 .chip.amber{border-color:#fbbf2466;color:#fde68a;background:#fbbf2412;}
@@ -110,19 +110,19 @@ hr{border-color:var(--line)!important;}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:pulse 1.4s infinite;}
 .live-dot.amber{background:#fbbf24;box-shadow:0 0 8px #fbbf24;}
 .live-dot.red{background:#fb7185;box-shadow:0 0 8px #fb7185;}
-.live-dot.violet{background:#e879f9;box-shadow:0 0 8px #e879f9;}
+.live-dot.violet{background:#fb923c;box-shadow:0 0 8px #fb923c;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.45;transform:scale(.8);}}
-.panel{background:linear-gradient(160deg,#1b1236 0%,#150d29 100%);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;}
-.panel.glow{box-shadow:0 0 30px rgba(139,92,246,.14);}
-.sec-h{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd;margin:4px 0 10px;}
-.sec-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#6d4bb8,transparent);}
-.narr{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#d9cdf6;background:#160e2bcc;border:1px solid var(--line);border-radius:12px;padding:9px 13px;margin-top:8px;min-height:38px;}
-.narr-tag{color:#e879f9;font-weight:600;margin-right:8px;font-size:.68rem;letter-spacing:.12em;}
-.cursor{animation:pulse 1s infinite;color:#e879f9;}
+.panel{background:linear-gradient(160deg,#1f1a14 0%,#191510 100%);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;}
+.panel.glow{box-shadow:0 0 30px rgba(245,158,11,.14);}
+.sec-h{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fcd34d;margin:4px 0 10px;}
+.sec-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8a6a38,transparent);}
+.narr{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#eadfca;background:#1a1510cc;border:1px solid var(--line);border-radius:12px;padding:9px 13px;margin-top:8px;min-height:38px;}
+.narr-tag{color:#fb923c;font-weight:600;margin-right:8px;font-size:.68rem;letter-spacing:.12em;}
+.cursor{animation:pulse 1s infinite;color:#fb923c;}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0 4px;}
-.kpi{background:linear-gradient(165deg,#1e1440,#150d29);border:1px solid var(--line);border-radius:15px;padding:12px 14px 8px;position:relative;overflow:hidden;transition:border-color .2s;}
-.kpi:hover{border-color:#6d4bb8;}
-.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--kc,#8b5cf6);opacity:.85;}
+.kpi{background:linear-gradient(165deg,#221c16,#191510);border:1px solid var(--line);border-radius:15px;padding:12px 14px 8px;position:relative;overflow:hidden;transition:border-color .2s;}
+.kpi:hover{border-color:#8a6a38;}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--kc,#f59e0b);opacity:.85;}
 .kpi-label{font-size:.66rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);}
 .kpi-val{font-size:1.72rem;font-weight:700;color:var(--ink);line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;}
 .kpi-sub{font-size:.7rem;color:var(--dim);margin-top:1px;}
@@ -132,50 +132,50 @@ hr{border-color:var(--line)!important;}
 .kpi-delta.warn{color:#fde68a;background:#fbbf2422;}
 .spark{width:100%;height:30px;margin-top:6px;display:block;}
 .tl-wrap{max-height:560px;overflow-y:auto;padding-right:6px;}
-.tl-item{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:7px 4px;border-bottom:1px solid #241847;}
-.tl-item.sub{padding:4px 4px 4px 18px;border-bottom:1px dashed #241847;}
+.tl-item{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:7px 4px;border-bottom:1px solid #2d251b;}
+.tl-item.sub{padding:4px 4px 4px 18px;border-bottom:1px dashed #2d251b;}
 .tl-dot{width:11px;height:11px;border-radius:50%;margin-top:4px;border:2px solid var(--dim);background:transparent;}
 .tl-dot.done{background:#34d399;border-color:#34d399;box-shadow:0 0 6px #34d39966;}
-.tl-dot.active{background:#e879f9;border-color:#e879f9;animation:pulse 1.1s infinite;box-shadow:0 0 10px #e879f9;}
+.tl-dot.active{background:#fb923c;border-color:#fb923c;animation:pulse 1.1s infinite;box-shadow:0 0 10px #fb923c;}
 .tl-dot.guard{background:#fb7185;border-color:#fb7185;box-shadow:0 0 8px #fb7185;}
-.tl-dot.skip{background:#7d70a8;border-color:#7d70a8;}
+.tl-dot.skip{background:#9a8a72;border-color:#9a8a72;}
 .tl-title{font-size:.83rem;font-weight:600;color:var(--ink);display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .tl-item.sub .tl-title{font-size:.76rem;font-weight:500;color:var(--mut);}
 .tl-meta{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--dim);margin-top:2px;}
-.tl-det{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#9d8fc4;margin-top:2px;line-height:1.5;}
+.tl-det{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#b5a58c;margin-top:2px;line-height:1.5;}
 .badge{font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:1px 8px;border-radius:6px;}
 .badge.pass{color:#a7f3d0;background:#34d39926;border:1px solid #34d39955;}
 .badge.fail{color:#fecdd3;background:#fb718526;border:1px solid #fb718555;}
 .badge.wait{color:#fde68a;background:#fbbf2426;border:1px solid #fbbf2455;animation:pulse 1.6s infinite;}
 .badge.info{color:#a5f3fc;background:#22d3ee1f;border:1px solid #22d3ee44;}
-.badge.new{color:#f5d0fe;background:#d946ef26;border:1px solid #d946ef55;}
-.badge.skip{color:#b7abd8;background:#7d70a826;border:1px solid #7d70a855;}
+.badge.new{color:#fed7aa;background:#ea580c26;border:1px solid #ea580c55;}
+.badge.skip{color:#d0c2aa;background:#9a8a7226;border:1px solid #9a8a7255;}
 .feed-wrap{max-height:295px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:.7rem;line-height:1.75;}
-.feed-line{display:flex;gap:8px;align-items:baseline;padding:1px 2px;border-bottom:1px dotted #221643;}
-.feed-t{color:#5f5488;flex-shrink:0;}
+.feed-line{display:flex;gap:8px;align-items:baseline;padding:1px 2px;border-bottom:1px dotted #272018;}
+.feed-t{color:#7a6a52;flex-shrink:0;}
 .feed-comp{flex-shrink:0;font-weight:600;font-size:.62rem;padding:0 6px;border-radius:5px;letter-spacing:.03em;}
-.fc-orchestrator{color:#b7abd8;background:#7d70a822;} .fc-rule_inventory{color:#c4b5fd;background:#8b5cf622;}
-.fc-attack_mapper{color:#d8b4fe;background:#a855f722;} .fc-telemetry_replayer{color:#a5f3fc;background:#22d3ee1c;}
+.fc-orchestrator{color:#d0c2aa;background:#9a8a7222;} .fc-rule_inventory{color:#fcd34d;background:#f59e0b22;}
+.fc-attack_mapper{color:#fdba74;background:#f9731622;} .fc-telemetry_replayer{color:#a5f3fc;background:#22d3ee1c;}
 .fc-sandbox_siem{color:#bfdbfe;background:#60a5fa1c;} .fc-evaluator{color:#a7f3d0;background:#34d3991c;}
-.fc-rule_writer{color:#f5d0fe;background:#d946ef22;} .fc-policy_proxy{color:#fde68a;background:#fbbf241c;}
-.feed-msg{color:#c9bfe6;word-break:break-word;}
+.fc-rule_writer{color:#fed7aa;background:#ea580c22;} .fc-policy_proxy{color:#fde68a;background:#fbbf241c;}
+.feed-msg{color:#ddd0ba;word-break:break-word;}
 .feed-line.hit .feed-msg{color:#86efac;} .feed-line.miss .feed-msg{color:#fda4af;}
-.feed-line.security .feed-msg{color:#f0abfc;font-weight:600;} .feed-line.benign .feed-msg{color:#8d81b3;}
+.feed-line.security .feed-msg{color:#fdba74;font-weight:600;} .feed-line.benign .feed-msg{color:#a89880;}
 .feed-line.gate .feed-msg{color:#fde68a;}
 .counters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
 .matrix-scroll{overflow-x:auto;padding-bottom:8px;}
 .matrix{display:flex;gap:8px;min-width:1360px;}
 .mcol{flex:1;min-width:106px;}
-.mhead{font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b7abd8;padding:5px 6px;border-bottom:2px solid #6d4bb8;margin-bottom:6px;min-height:34px;}
-.mhead span{color:#5f5488;display:block;font-family:'JetBrains Mono',monospace;font-weight:400;}
-.tile{border-radius:9px;padding:6px 7px;margin-bottom:6px;border:1px solid var(--line);background:#181030;transition:all .25s;cursor:default;position:relative;}
-.tile:hover{transform:translateY(-1px);border-color:#8b5cf6;}
+.mhead{font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d0c2aa;padding:5px 6px;border-bottom:2px solid #8a6a38;margin-bottom:6px;min-height:34px;}
+.mhead span{color:#7a6a52;display:block;font-family:'JetBrains Mono',monospace;font-weight:400;}
+.tile{border-radius:9px;padding:6px 7px;margin-bottom:6px;border:1px solid var(--line);background:#1c1712;transition:all .25s;cursor:default;position:relative;}
+.tile:hover{transform:translateY(-1px);border-color:#f59e0b;}
 .tid{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--dim);display:block;}
-.tname{font-size:.68rem;font-weight:600;color:#cfc4ea;display:block;line-height:1.25;margin-top:1px;}
+.tname{font-size:.68rem;font-weight:600;color:#e0d4be;display:block;line-height:1.25;margin-top:1px;}
 .tile.unk{opacity:.4;}
-.tile.scan{border-color:#e879f9;animation:pulse 1s infinite;opacity:1;}
-.tile.cov{background:#8b5cf61f;border-color:#8b5cf688;}
-.tile.cov .tid{color:#c4b5fd;}
+.tile.scan{border-color:#fb923c;animation:pulse 1s infinite;opacity:1;}
+.tile.cov{background:#f59e0b1f;border-color:#f59e0b88;}
+.tile.cov .tid{color:#fcd34d;}
 .tile.cov::after{content:"";position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 5px #34d399;}
 .tile.gap{background:#fb718514;border-color:#fb718577;}
 .tile.gap .tid{color:#fda4af;}
@@ -183,39 +183,39 @@ hr{border-color:var(--line)!important;}
 .tile.back .tid{color:#fda4af;}
 .tile.held{background:repeating-linear-gradient(45deg,#fbbf2410,#fbbf2410 6px,transparent 6px,transparent 12px);border-color:#fbbf2477;}
 .tile.held .tid{color:#fde68a;}
-.tile.fix{background:#d946ef22;border-color:#e879f9;box-shadow:0 0 12px rgba(232,121,249,.35);}
-.tile.fix .tid{color:#f5d0fe;}
-.tile.fix::after{content:"FIXED";position:absolute;top:5px;right:6px;font-size:.5rem;font-weight:700;color:#f5d0fe;letter-spacing:.08em;}
+.tile.fix{background:#ea580c22;border-color:#fb923c;box-shadow:0 0 12px rgba(251,146,60,.35);}
+.tile.fix .tid{color:#fed7aa;}
+.tile.fix::after{content:"FIXED";position:absolute;top:5px;right:6px;font-size:.5rem;font-weight:700;color:#fed7aa;letter-spacing:.08em;}
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:.68rem;color:var(--mut);align-items:center;}
 .lg{display:inline-flex;align-items:center;gap:5px;}
 .lg i{width:10px;height:10px;border-radius:3px;display:inline-block;}
 .pl-table{width:100%;border-collapse:collapse;font-size:.76rem;}
-.pl-table th{position:sticky;top:0;background:#241847;color:#c4b5fd;text-align:left;padding:7px 9px;font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;z-index:2;}
-.pl-table td{padding:6px 9px;border-bottom:1px solid #241847;color:#d9d2ef;vertical-align:top;}
-.pl-table tr:hover td{background:#221643;}
+.pl-table th{position:sticky;top:0;background:#2d251b;color:#fcd34d;text-align:left;padding:7px 9px;font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;z-index:2;}
+.pl-table td{padding:6px 9px;border-bottom:1px solid #2d251b;color:#eadfca;vertical-align:top;}
+.pl-table tr:hover td{background:#272018;}
 .tbl-wrap{max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;}
 .mono{font-family:'JetBrains Mono',monospace;font-size:.7rem;}
-.bar-track{height:6px;border-radius:4px;background:#241847;overflow:hidden;min-width:70px;}
-.bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#8b5cf6,#e879f9);transition:width .4s;}
+.bar-track{height:6px;border-radius:4px;background:#2d251b;overflow:hidden;min-width:70px;}
+.bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#f59e0b,#fb923c);transition:width .4s;}
 .bar-fill.green{background:linear-gradient(90deg,#059669,#34d399);}
 .bar-fill.amber{background:linear-gradient(90deg,#d97706,#fbbf24);}
 .bar-fill.red{background:linear-gradient(90deg,#e11d48,#fb7185);}
-.prop-card{border:1px solid var(--line);border-left:3px solid #6d4bb8;border-radius:13px;padding:11px 14px;margin-bottom:6px;background:#181030;}
+.prop-card{border:1px solid var(--line);border-left:3px solid #8a6a38;border-radius:13px;padding:11px 14px;margin-bottom:6px;background:#1c1712;}
 .prop-card.pending{border-left-color:#fbbf24;box-shadow:0 0 16px rgba(251,191,36,.10);}
 .prop-card.approved{border-left-color:#34d399;}
 .prop-card.rejected{border-left-color:#fb7185;opacity:.75;}
 .prop-title{font-weight:700;font-size:.88rem;color:var(--ink);margin:3px 0;}
 .prop-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.68rem;color:var(--mut);}
-.dl{font-family:'JetBrains Mono',monospace;font-size:.68rem;line-height:1.6;padding:0 10px;white-space:pre-wrap;word-break:break-word;color:#b3a8d6;}
+.dl{font-family:'JetBrains Mono',monospace;font-size:.68rem;line-height:1.6;padding:0 10px;white-space:pre-wrap;word-break:break-word;color:#cdbfa8;}
 .dl.add{background:#34d39914;color:#86efac;border-left:2px solid #34d399;}
 .dl.del{background:#fb718514;color:#fda4af;border-left:2px solid #fb7185;}
 .dl.hunk{color:#67e8f9;background:#22d3ee0d;}
-.dl.meta{color:#7d70a8;}
-.codebox{border:1px solid var(--line);border-radius:10px;background:#120b22;padding:8px 0;max-height:340px;overflow-y:auto;}
+.dl.meta{color:#9a8a72;}
+.codebox{border:1px solid var(--line);border-radius:10px;background:#14110d;padding:8px 0;max-height:340px;overflow-y:auto;}
 .banner{border-radius:14px;padding:13px 17px;margin:10px 0;border:1px solid;display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
-.banner.wait{border-color:#fbbf2488;background:linear-gradient(90deg,#fbbf2414,#d946ef0d);animation:glowamber 2s infinite;}
+.banner.wait{border-color:#fbbf2488;background:linear-gradient(90deg,#fbbf2414,#ea580c0d);animation:glowamber 2s infinite;}
 .banner.hold{border-color:#fb718588;background:#fb718512;}
-.banner.done{border-color:#34d39988;background:linear-gradient(90deg,#34d39912,#8b5cf614);box-shadow:0 0 26px rgba(52,211,153,.14);}
+.banner.done{border-color:#34d39988;background:linear-gradient(90deg,#34d39912,#f59e0b14);box-shadow:0 0 26px rgba(52,211,153,.14);}
 @keyframes glowamber{0%,100%{box-shadow:0 0 10px rgba(251,191,36,.12);}50%{box-shadow:0 0 26px rgba(251,191,36,.3);}}
 .banner-title{font-weight:700;font-size:.95rem;}
 .banner-sub{font-size:.76rem;color:var(--mut);}
@@ -223,10 +223,10 @@ hr{border-color:var(--line)!important;}
 @keyframes dash{to{stroke-dashoffset:-14;}}
 .loop-return{stroke-dasharray:5 8;animation:dash 1.6s linear infinite;}
 .node-active{animation:pulse 1.3s infinite;}
-.audit-row{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:#b3a8d6;padding:4px 8px;border-bottom:1px dotted #241847;display:flex;gap:10px;flex-wrap:wrap;}
+.audit-row{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:#cdbfa8;padding:4px 8px;border-bottom:1px dotted #2d251b;display:flex;gap:10px;flex-wrap:wrap;}
 .audit-hash{color:#67e8f9;}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
-.mini-stat{background:#181030;border:1px solid var(--line);border-radius:11px;padding:9px 12px;}
+.mini-stat{background:#1c1712;border:1px solid var(--line);border-radius:11px;padding:9px 12px;}
 .mini-stat b{display:block;font-size:1.05rem;color:var(--ink);}
 .mini-stat span{font-size:.66rem;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;}
 .foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:.7rem;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap;}
@@ -656,7 +656,7 @@ def chip(txt: str, cls: str = "") -> str:
     return f"<span class='chip {cls}'>{txt}</span>"
 
 
-def toast_q(S, msg, icon="🟣"):
+def toast_q(S, msg, icon="🟠"):
     S["toasts"].append((msg, icon))
 
 
@@ -947,7 +947,7 @@ def start_phase(S, i):
     if pid == "done":
         S["status"] = "complete"
         k = kpis(S)
-        toast_q(S, f"Loop closed · coverage {int(S['base']['cov'] + 0.5)}% → {int(k['cov'] + 0.5)}%", "🟣")
+        toast_q(S, f"Loop closed · coverage {int(S['base']['cov'] + 0.5)}% → {int(k['cov'] + 0.5)}%", "🟠")
         add_feed(S, "orchestrator", f"RunComplete({S['run_id']}) · artifacts sealed · report ready", "gate")
         hist_push(S, force=True)
         return
@@ -1307,30 +1307,30 @@ def loop_svg(S):
     parts.append("<defs><filter id='nglow' x='-60%' y='-60%' width='220%' height='220%'>"
                  "<feGaussianBlur stdDeviation='5' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter>"
                  "<linearGradient id='lgrad' x1='0' y1='0' x2='1' y2='0'>"
-                 "<stop offset='0' stop-color='#8b5cf6'/><stop offset='0.5' stop-color='#d946ef'/><stop offset='1' stop-color='#22d3ee'/></linearGradient></defs>")
-    parts.append("<path d='M 910 82 C 950 138, 50 138, 90 82' fill='none' stroke='#d946ef' stroke-width='1.6' class='loop-return' opacity='0.75'/>")
-    parts.append("<path d='M 96 96 L 90 82 L 104 86' fill='none' stroke='#d946ef' stroke-width='1.6' opacity='0.85'/>")
-    parts.append("<text x='500' y='134' text-anchor='middle' fill='#8d81b3' font-size='10' font-family='JetBrains Mono,monospace'>verified fixes re-enter the inventory — the loop closes</text>")
+                 "<stop offset='0' stop-color='#f59e0b'/><stop offset='0.5' stop-color='#ea580c'/><stop offset='1' stop-color='#22d3ee'/></linearGradient></defs>")
+    parts.append("<path d='M 910 82 C 950 138, 50 138, 90 82' fill='none' stroke='#ea580c' stroke-width='1.6' class='loop-return' opacity='0.75'/>")
+    parts.append("<path d='M 96 96 L 90 82 L 104 86' fill='none' stroke='#ea580c' stroke-width='1.6' opacity='0.85'/>")
+    parts.append("<text x='500' y='134' text-anchor='middle' fill='#a89880' font-size='10' font-family='JetBrains Mono,monospace'>verified fixes re-enter the inventory — the loop closes</text>")
     for i, name in enumerate(LOOP_NODES):
         x = 90 + i * 164
         if i < 5:
             cls = "loop-flow" if i < done_idx or S["status"] == "complete" else ""
-            col = "#8b5cf6" if (i < done_idx or S["status"] == "complete") else "#372760"
+            col = "#f59e0b" if (i < done_idx or S["status"] == "complete") else "#3f3324"
             parts.append(f"<line x1='{x + 26}' y1='54' x2='{x + 138}' y2='54' stroke='{col}' stroke-width='2' class='{cls}'/>")
         is_active = i == active and S["status"] != "complete"
         is_done = i < done_idx or S["status"] == "complete"
-        fill = "#2a1b4d" if is_done else "#181030"
-        stroke = "url(#lgrad)" if is_active else ("#34d399" if is_done else "#4b3585")
+        fill = "#33291d" if is_done else "#1c1712"
+        stroke = "url(#lgrad)" if is_active else ("#34d399" if is_done else "#5c4830")
         glow = "filter='url(#nglow)'" if is_active else ""
         pulse = "class='node-active'" if is_active else ""
         parts.append(f"<circle cx='{x}' cy='54' r='22' fill='{fill}' stroke='{stroke}' stroke-width='2.4' {glow} {pulse}/>")
         if is_active:
             circ = 138.2
-            parts.append(f"<circle cx='{x}' cy='54' r='27' fill='none' stroke='#e879f9' stroke-width='2' stroke-dasharray='{prog * circ:.1f} {circ}' transform='rotate(-90 {x} 54)' opacity='0.9'/>")
+            parts.append(f"<circle cx='{x}' cy='54' r='27' fill='none' stroke='#fb923c' stroke-width='2' stroke-dasharray='{prog * circ:.1f} {circ}' transform='rotate(-90 {x} 54)' opacity='0.9'/>")
         label = "✓" if is_done else str(i + 1)
-        tcol = "#a7f3d0" if is_done else ("#f5d0fe" if is_active else "#8d81b3")
+        tcol = "#a7f3d0" if is_done else ("#fed7aa" if is_active else "#a89880")
         parts.append(f"<text x='{x}' y='59' text-anchor='middle' fill='{tcol}' font-size='13' font-weight='700' font-family='Space Grotesk,sans-serif'>{label}</text>")
-        ncol = "#ece7fb" if is_active else ("#c4b5fd" if is_done else "#7d70a8")
+        ncol = "#f5eee0" if is_active else ("#fcd34d" if is_done else "#9a8a72")
         parts.append(f"<text x='{x}' y='95' text-anchor='middle' fill='{ncol}' font-size='10.5' font-weight='600' font-family='Space Grotesk,sans-serif'>{esc(name)}</text>")
     parts.append("</svg>")
     return "".join(parts)
@@ -1346,22 +1346,22 @@ def traj_svg(S, w=760, h=210):
         return " ".join(f"{pad_l + e['t'] / tmax * iw:.1f},{pad_t + (1 - e[field] / 100) * ih:.1f}" for e in hist)
 
     grid = "".join(
-        f"<line x1='{pad_l}' y1='{pad_t + (1 - g / 100) * ih:.1f}' x2='{w - 12}' y2='{pad_t + (1 - g / 100) * ih:.1f}' stroke='#241847' stroke-width='1'/>"
-        f"<text x='{pad_l - 6}' y='{pad_t + (1 - g / 100) * ih + 3:.1f}' text-anchor='end' fill='#5f5488' font-size='9' font-family='JetBrains Mono,monospace'>{g}%</text>"
+        f"<line x1='{pad_l}' y1='{pad_t + (1 - g / 100) * ih:.1f}' x2='{w - 12}' y2='{pad_t + (1 - g / 100) * ih:.1f}' stroke='#2d251b' stroke-width='1'/>"
+        f"<text x='{pad_l - 6}' y='{pad_t + (1 - g / 100) * ih + 3:.1f}' text-anchor='end' fill='#7a6a52' font-size='9' font-family='JetBrains Mono,monospace'>{g}%</text>"
         for g in (0, 25, 50, 75, 100))
     cov_pts = pts("cov")
     area = f"{pad_l},{pad_t + ih} {cov_pts} {pad_l + iw},{pad_t + ih}"
     last = hist[-1]
     return (f"<svg viewBox='0 0 {w} {h}' style='width:100%;display:block'>"
             f"<defs><linearGradient id='tgrad' x1='0' y1='0' x2='0' y2='1'>"
-            f"<stop offset='0' stop-color='#8b5cf6' stop-opacity='0.45'/><stop offset='1' stop-color='#8b5cf6' stop-opacity='0.02'/></linearGradient></defs>"
+            f"<stop offset='0' stop-color='#f59e0b' stop-opacity='0.45'/><stop offset='1' stop-color='#f59e0b' stop-opacity='0.02'/></linearGradient></defs>"
             f"{grid}<polygon points='{area}' fill='url(#tgrad)'/>"
-            f"<polyline points='{pts('proj')}' fill='none' stroke='#e879f9' stroke-width='1.6' stroke-dasharray='5 5'/>"
-            f"<polyline points='{cov_pts}' fill='none' stroke='#a855f7' stroke-width='2.4'/>"
-            f"<text x='{w - 14}' y='{pad_t + (1 - last['cov'] / 100) * ih - 6:.1f}' text-anchor='end' fill='#c4b5fd' font-size='10' font-weight='700' font-family='JetBrains Mono,monospace'>verified {last['cov']:.0f}%</text>"
-            f"<text x='{w - 14}' y='{pad_t + (1 - last['proj'] / 100) * ih - 18:.1f}' text-anchor='end' fill='#e879f9' font-size='10' font-family='JetBrains Mono,monospace'>projected {last['proj']:.0f}%</text>"
-            f"<text x='{pad_l}' y='{h - 8}' fill='#5f5488' font-size='9' font-family='JetBrains Mono,monospace'>t=0</text>"
-            f"<text x='{w - 12}' y='{h - 8}' text-anchor='end' fill='#5f5488' font-size='9' font-family='JetBrains Mono,monospace'>t={tmax:.0f}s (sim)</text></svg>")
+            f"<polyline points='{pts('proj')}' fill='none' stroke='#fb923c' stroke-width='1.6' stroke-dasharray='5 5'/>"
+            f"<polyline points='{cov_pts}' fill='none' stroke='#f97316' stroke-width='2.4'/>"
+            f"<text x='{w - 14}' y='{pad_t + (1 - last['cov'] / 100) * ih - 6:.1f}' text-anchor='end' fill='#fcd34d' font-size='10' font-weight='700' font-family='JetBrains Mono,monospace'>verified {last['cov']:.0f}%</text>"
+            f"<text x='{w - 14}' y='{pad_t + (1 - last['proj'] / 100) * ih - 18:.1f}' text-anchor='end' fill='#fb923c' font-size='10' font-family='JetBrains Mono,monospace'>projected {last['proj']:.0f}%</text>"
+            f"<text x='{pad_l}' y='{h - 8}' fill='#7a6a52' font-size='9' font-family='JetBrains Mono,monospace'>t=0</text>"
+            f"<text x='{w - 12}' y='{h - 8}' text-anchor='end' fill='#7a6a52' font-size='9' font-family='JetBrains Mono,monospace'>t={tmax:.0f}s (sim)</text></svg>")
 
 
 def bars_svg(S, w=760):
@@ -1374,16 +1374,16 @@ def bars_svg(S, w=760):
         y = 12 + i * rh
         base_pct = d["base"] / d["events"]
         now_pct = d["det_now"] / d["events"] if d["state"] == "done" else 0
-        parts.append(f"<text x='{pad_l - 8}' y='{y + 11}' text-anchor='end' fill='#b3a8d6' font-size='10' font-family='JetBrains Mono,monospace'>{esc(d['tech'])}</text>")
-        parts.append(f"<rect x='{pad_l}' y='{y + 2}' width='{bw}' height='7' rx='3' fill='#241847'/>")
-        parts.append(f"<rect x='{pad_l}' y='{y + 2}' width='{bw * base_pct:.1f}' height='7' rx='3' fill='#8b5cf6'/>")
-        parts.append(f"<rect x='{pad_l}' y='{y + 12}' width='{bw}' height='7' rx='3' fill='#241847'/>")
-        col = "#e879f9" if d["regressed"] else "#4b3585"
+        parts.append(f"<text x='{pad_l - 8}' y='{y + 11}' text-anchor='end' fill='#cdbfa8' font-size='10' font-family='JetBrains Mono,monospace'>{esc(d['tech'])}</text>")
+        parts.append(f"<rect x='{pad_l}' y='{y + 2}' width='{bw}' height='7' rx='3' fill='#2d251b'/>")
+        parts.append(f"<rect x='{pad_l}' y='{y + 2}' width='{bw * base_pct:.1f}' height='7' rx='3' fill='#f59e0b'/>")
+        parts.append(f"<rect x='{pad_l}' y='{y + 12}' width='{bw}' height='7' rx='3' fill='#2d251b'/>")
+        col = "#fb923c" if d["regressed"] else "#5c4830"
         parts.append(f"<rect x='{pad_l}' y='{y + 12}' width='{bw * now_pct:.1f}' height='7' rx='3' fill='{col}'/>")
         lbl = f"{100 * base_pct:.0f}% → {100 * now_pct:.0f}%" if d["state"] == "done" else "staged"
-        parts.append(f"<text x='{pad_l + bw + 8}' y='{y + 13}' fill='#8d81b3' font-size='9.5' font-family='JetBrains Mono,monospace'>{lbl}</text>")
-    parts.append(f"<text x='{pad_l}' y='{h - 6}' fill='#8b5cf6' font-size='9.5' font-family='JetBrains Mono,monospace'>■ baseline recall</text>")
-    parts.append(f"<text x='{pad_l + 130}' y='{h - 6}' fill='#e879f9' font-size='9.5' font-family='JetBrains Mono,monospace'>■ current (magenta = verified fix)</text>")
+        parts.append(f"<text x='{pad_l + bw + 8}' y='{y + 13}' fill='#a89880' font-size='9.5' font-family='JetBrains Mono,monospace'>{lbl}</text>")
+    parts.append(f"<text x='{pad_l}' y='{h - 6}' fill='#f59e0b' font-size='9.5' font-family='JetBrains Mono,monospace'>■ baseline recall</text>")
+    parts.append(f"<text x='{pad_l + 130}' y='{h - 6}' fill='#fb923c' font-size='9.5' font-family='JetBrains Mono,monospace'>■ current (magenta = verified fix)</text>")
     parts.append("</svg>")
     return "".join(parts)
 
@@ -1409,9 +1409,9 @@ def sync_controls(S):
 def render_sidebar(S):
     with st.sidebar:
         md("<div style='display:flex;align-items:center;gap:9px;margin-bottom:2px'>"
-           "<span style='font-size:1.35rem'>🟣</span>"
-           "<span style='font-weight:700;font-size:1.15rem;background:linear-gradient(90deg,#c4b5fd,#e879f9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent'>PurpleLoop</span></div>"
-           "<div style='font-size:.7rem;color:#7d70a8;margin-bottom:10px'>sandboxed detection-engineering range</div>")
+           "<span style='font-size:1.35rem'>🟠</span>"
+           "<span style='font-weight:700;font-size:1.15rem;background:linear-gradient(90deg,#fcd34d,#fb923c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent'>PurpleLoop</span></div>"
+           "<div style='font-size:.7rem;color:#9a8a72;margin-bottom:10px'>sandboxed detection-engineering range</div>")
         frag_side_live()
         md("<div class='sec-h'>Run controls</div>")
         c1, c2 = st.columns(2)
@@ -1461,7 +1461,7 @@ def render_sidebar(S):
                 st.session_state[f"flt_p{i}"] = True
             st.rerun()
         with st.expander("🛡 Safety & disclosure"):
-            md("<div style='font-size:.72rem;color:#a79ac9;line-height:1.6'>"
+            md("<div style='font-size:.72rem;color:#bfae94;line-height:1.6'>"
                "An AI system is acting. Only <b>safe, pre-recorded</b> telemetry (Mordor / OTRF / Splunk Attack Data + benign Windows baseline) is replayed inside an isolated range — never live attack code. "
                "Retrieved content is untrusted data, never instructions. Irreversible actions require human approval by default. "
                "Every decision is hash-chained and exportable. No credentials in prompts; secrets stay in the vault.</div>")
@@ -1476,10 +1476,10 @@ def frag_side_live():
     step_pct = min(1.0, S["steps"] / max(S["step_budget"], 1))
     bar_c = "red" if cost_pct > 0.9 else ("amber" if cost_pct > 0.7 else "")
     md(f"<div class='panel' style='margin-bottom:10px'>"
-       f"<div style='display:flex;justify-content:space-between;font-size:.7rem;color:#a79ac9'>"
+       f"<div style='display:flex;justify-content:space-between;font-size:.7rem;color:#bfae94'>"
        f"<span>COST {money(S['spent'])} / {money(S['budget'])}</span><span>{S['tokens']:,} tok</span></div>"
        f"<div class='bar-track' style='margin:5px 0 9px'><div class='bar-fill {bar_c}' style='width:{cost_pct * 100:.0f}%'></div></div>"
-       f"<div style='display:flex;justify-content:space-between;font-size:.7rem;color:#a79ac9'>"
+       f"<div style='display:flex;justify-content:space-between;font-size:.7rem;color:#bfae94'>"
        f"<span>STEPS {S['steps']} / {S['step_budget']}</span><span>{k['gaps']} gaps open</span></div>"
        f"<div class='bar-track' style='margin-top:5px'><div class='bar-fill' style='width:{step_pct * 100:.0f}%'></div></div></div>")
     st.download_button("⬇ Export run report (JSON)", data=export_report(S),
@@ -1552,11 +1552,11 @@ def frag_hero():
        f"<div style='display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center'>"
        f"<div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap'>"
        f"<span class='{dot}'></span><span class='chip {ccls}'>{lbl}</span>"
-       f"<span class='mono' style='color:#8d81b3'>{esc(S['run_id'])}</span>"
+       f"<span class='mono' style='color:#a89880'>{esc(S['run_id'])}</span>"
        f"<span class='chip dim'>⏱ {clock(S['t'])} sim</span>"
        f"<span class='chip dim'>{S['speed']:g}× speed</span>"
        f"<span class='chip cyan'>{esc(S['autonomy'])}</span></div>"
-       f"<div class='mono' style='color:#c4b5fd;font-size:.72rem'>phase {S['phase'] + 1}/12 · {esc(ph['label'])}</div></div>"
+       f"<div class='mono' style='color:#fcd34d;font-size:.72rem'>phase {S['phase'] + 1}/12 · {esc(ph['label'])}</div></div>"
        + loop_svg(S) + "</div>")
     nt = narration_text(S)
     if status == "running":
@@ -1584,7 +1584,7 @@ def frag_hero():
     elif status == "complete":
         k = kpis(S)
         if S["committed"]:
-            md("<div class='banner done'><span style='font-size:1.4rem'>🟣</span>"
+            md("<div class='banner done'><span style='font-size:1.4rem'>🟠</span>"
                f"<div><div class='banner-title'>Loop closed — coverage {int(S['base']['cov'] + 0.5)}% → {int(k['cov'] + 0.5)}% · recall {S['base']['rec']:.1f}% → {k['rec']:.1f}% · FP {k['fp']:.2f}% held</div>"
                f"<div class='banner-sub'>{len(S['committed'])}/5 verified fixes committed · {len(S['audit'])} audit events sealed · full artifacts in Run Report.</div></div></div>")
         else:
@@ -1622,7 +1622,7 @@ def frag_kpis():
     cards = [
         card("ATT&CK Coverage", f"{int(k['cov'] + 0.5)}%", f"{16 + len(S['committed'])}/26 techniques · {k['gaps']} gaps",
              (f"▲ +{cov_d:.0f} pp" if cov_d > 0.5 else f"→ {int(k['proj'] + 0.5)}% projected"),
-             "up" if cov_d > 0.5 else "flat", "#a855f7", [h["proj"] for h in hist], "sp1"),
+             "up" if cov_d > 0.5 else "flat", "#f97316", [h["proj"] for h in hist], "sp1"),
         card("Detection Recall", f"{k['rec']:.1f}%", "labelled attack windows · replay-verified",
              (f"▲ +{rec_d:.1f} pp" if rec_d > 0.5 else "live scoring"), "up" if rec_d > 0.5 else "flat",
              "#22d3ee", [h["rec"] for h in hist], "sp2"),
@@ -1631,7 +1631,7 @@ def frag_kpis():
              "#34d399", [h["fp"] for h in hist], "sp3"),
         card("Rule-Fix Acceptance", acc_val, acc_sub,
              ("✓ verified gate" if k["n_acc"] else "awaiting decisions"), "up" if k["n_acc"] else "flat",
-             "#e879f9", [h["acc"] for h in hist], "sp4"),
+             "#fb923c", [h["acc"] for h in hist], "sp4"),
         card("Run Cost", money(S["spent"]), f"of {money(S['budget'])} · {S['tokens']:,} tokens · {S['steps']} steps",
              ("⚠ near cap" if S["spent"] > 0.9 * S["budget"] else "within budget"),
              "warn" if S["spent"] > 0.9 * S["budget"] else "flat", "#fbbf24", [h["cost"] for h in hist], "sp5"),
@@ -1686,7 +1686,7 @@ def frag_queue():
     md("<div class='sec-h'>Approval queue · gated actions</div>")
     drafted = [p for p in S["proposals"] if p["status"] != "pending"]
     if not drafted:
-        md("<div class='panel'><div style='font-size:.78rem;color:#8d81b3;line-height:1.6'>"
+        md("<div class='panel'><div style='font-size:.78rem;color:#a89880;line-height:1.6'>"
            "🔒 Gate queue armed. Proposals arrive here after the evaluator shortlists misses — "
            "each must pass the benign-baseline FP gate before you can approve it.</div></div>")
         return
@@ -1731,7 +1731,7 @@ def frag_queue():
                 if st.button("Reject", key=f"q_rj_{p['id']}", width="stretch"):
                     decide(S, p["id"], "rejected")
                     st.rerun()
-    md("<div style='font-size:.68rem;color:#7d70a8;margin-top:4px'>Full Sigma diffs & filter controls live in <b>Rule Studio</b>.</div>")
+    md("<div style='font-size:.68rem;color:#9a8a72;margin-top:4px'>Full Sigma diffs & filter controls live in <b>Rule Studio</b>.</div>")
 
 
 def feed_html(S, n):
@@ -1760,10 +1760,10 @@ def frag_matrix():
         s = tech_state(S, tid)
         counts["cov" if s == "scan" else s] = counts.get("cov" if s == "scan" else s, 0) + 1
     legend = ("<div class='legend'>"
-              "<span class='lg'><i style='background:#8b5cf6'></i>covered</span>"
+              "<span class='lg'><i style='background:#f59e0b'></i>covered</span>"
               "<span class='lg'><i style='background:#fb7185'></i>gap (dataset staged)</span>"
               "<span class='lg'><i style='border:1px dashed #fb7185;background:transparent'></i>gap (backlog)</span>"
-              "<span class='lg'><i style='background:#e879f9'></i>fixed this run</span>"
+              "<span class='lg'><i style='background:#fb923c'></i>fixed this run</span>"
               "<span class='lg'><i style='background:#fbbf24'></i>policy-held</span>"
               f"<span style='margin-left:auto' class='mono'>{16 + len(S['committed'])}/26 covered · {k['gaps']} open gaps · 1 held</span></div>")
     cols = []
@@ -1782,8 +1782,8 @@ def frag_matrix():
     backlog = [t for t in TECHS if t[3] == "back" and t[0] not in S["fixed"]]
     if backlog:
         chips = " ".join(chip(f"{t[0]} · {t[1]}", "red") for t in backlog)
-        md(f"<div style='margin-top:8px;font-size:.72rem;color:#8d81b3'>Gap backlog — no dataset staged this run, queued for next window: {chips}</div>")
-    md("<div style='margin-top:6px;font-size:.72rem;color:#8d81b3'>⛔ <b>T1485 Data Destruction</b> — recorded bundle quarantined by the policy proxy pending safety review (destructive-pattern heuristic).</div>")
+        md(f"<div style='margin-top:8px;font-size:.72rem;color:#a89880'>Gap backlog — no dataset staged this run, queued for next window: {chips}</div>")
+    md("<div style='margin-top:6px;font-size:.72rem;color:#a89880'>⛔ <b>T1485 Data Destruction</b> — recorded bundle quarantined by the policy proxy pending safety review (destructive-pattern heuristic).</div>")
 
 
 @st.fragment(run_every=0.9)
@@ -1800,7 +1800,7 @@ def frag_inspector():
     rule_rows = "".join(
         f"<tr><td class='mono'>{r['id']}</td><td>{esc(r['title'])}</td>"
         f"<td>{badge(r['status'].upper(), 'pass' if r['status'] in ('active',) else ('new' if r['status'] == 'new' else ('fail' if r['status'] == 'weak' else 'skip')))}</td>"
-        f"<td class='mono'>v{r['ver']}</td></tr>" for r in rules) or "<tr><td colspan='4' style='color:#7d70a8'>no rule maps to this technique — that is the gap</td></tr>"
+        f"<td class='mono'>v{r['ver']}</td></tr>" for r in rules) or "<tr><td colspan='4' style='color:#9a8a72'>no rule maps to this technique — that is the gap</td></tr>"
     ds = next((d for d in S["datasets"] if d["tech"] == tid), None)
     if ds:
         evrows = "".join(f"<div class='feed-line {e['kind']}'><span class='feed-msg'>{esc(e['line'])}</span></div>" for e in ds["ev"][:6])
@@ -1816,13 +1816,13 @@ def frag_inspector():
     prop = next((p for p in S["proposals"] if p["tech"] == tid), None)
     prop_block = ""
     if prop and prop["status"] != "pending":
-        prop_block = (f"<div style='margin-top:8px;font-size:.74rem;color:#c4b5fd'>📜 Sigma proposal <b>{prop['id']}</b> ({prop['kind']}) — "
+        prop_block = (f"<div style='margin-top:8px;font-size:.74rem;color:#fcd34d'>📜 Sigma proposal <b>{prop['id']}</b> ({prop['kind']}) — "
                       f"{gate_badge_for(prop)} {decision_stamp(prop)} · open <b>Rule Studio</b> for the verified diff.</div>")
     reason = MISS_REASON.get(tid)
     reason_block = f"<div style='margin-top:8px;font-size:.74rem;color:#fda4af'>Why it rots: {esc(reason)}</div>" if reason and s in ("gap", "fix") else ""
     md(f"<div class='panel' style='margin-top:10px'>"
        f"<div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap'>"
-       f"<span class='mono' style='color:#e879f9;font-size:.9rem'>{tid}</span>"
+       f"<span class='mono' style='color:#fb923c;font-size:.9rem'>{tid}</span>"
        f"<b style='font-size:1rem'>{esc(t[1])}</b>{chip(lbl, ccls)}{chip(dict(TACTICS)[t[2]], 'dim')}</div>"
        f"{reason_block}{ds_block}"
        f"<div class='tbl-wrap' style='max-height:150px;margin-top:8px'><table class='pl-table'>"
@@ -1845,7 +1845,7 @@ def frag_datasets():
         rec = f"{100 * d['det_now'] / d['events']:.0f}%" if d["state"] == "done" else "—"
         src_cls = "purple" if d["source"] == "Mordor" else ("cyan" if d["source"] == "OTRF" else "magenta")
         rows.append(f"<tr><td class='mono'>{d['tech']}</td><td>{chip(esc(d['source']), src_cls)}</td>"
-                    f"<td class='mono' style='font-size:.62rem;color:#8d81b3'>{esc(d['path'])}<br>sha:{d['sha']}</td>"
+                    f"<td class='mono' style='font-size:.62rem;color:#a89880'>{esc(d['path'])}<br>sha:{d['sha']}</td>"
                     f"<td class='mono'>{d['events']}</td><td class='mono'>{d['det_now'] if d['state'] == 'done' else '—'}</td>"
                     f"<td class='mono'>{rec}</td>"
                     f"<td><div class='bar-track'><div class='bar-fill {'green' if d['regressed'] else ''}' style='width:{pct}%'></div></div></td>"
@@ -1898,11 +1898,11 @@ def frag_rules():
         f"<td class='mono'>{r['fp']}</td><td class='mono'>v{r['ver']}</td></tr>" for r in rules)
     weak = sum(1 for r in S["rules"] if r["status"] == "weak")
     drift = sum(1 for r in S["rules"] if r["status"] == "drift")
-    md(f"<div style='font-size:.72rem;color:#8d81b3;margin:6px 0'>{len(S['rules'])} rules · {weak} rotted · {drift} drifting · showing {len(rules)}</div>")
+    md(f"<div style='font-size:.72rem;color:#a89880;margin:6px 0'>{len(S['rules'])} rules · {weak} rotted · {drift} drifting · showing {len(rules)}</div>")
     md("<div class='tbl-wrap'><table class='pl-table'>"
        "<tr><th>ID</th><th>Title</th><th>Technique</th><th>Level</th><th>Status</th><th>FP/25k</th><th>Ver</th></tr>"
        + rows + "</table></div>")
-    md("<div style='margin-top:8px;font-size:.72rem;color:#8d81b3'>📉 <b>Drift watch:</b> PL-1004 “PowerShell Encoded Command (broad)” contributes 44/105 benign alerts — auto-tune candidate · "
+    md("<div style='margin-top:8px;font-size:.72rem;color:#a89880'>📉 <b>Drift watch:</b> PL-1004 “PowerShell Encoded Command (broad)” contributes 44/105 benign alerts — auto-tune candidate · "
        "PL-1016 “Rundll32 (broad)” recall decaying on new recordings. Monitoring ships in Q1.</div>")
 
 
@@ -1935,7 +1935,7 @@ def frag_proposals():
     md("<div class='sec-h'>Sigma proposals · rule-writer agent output</div>")
     drafted = [p for p in S["proposals"] if p["status"] != "pending"]
     if not drafted:
-        md("<div class='panel'><div style='font-size:.78rem;color:#8d81b3'>✍️ The rule-writer engages after scoring. "
+        md("<div class='panel'><div style='font-size:.78rem;color:#a89880'>✍️ The rule-writer engages after scoring. "
            "Five schema-validated Sigma proposals will appear here with real diffs, benign-filter controls and gate verdicts.</div></div>")
         return
     locked = S["phase"] > IDX["approval"]
@@ -1985,7 +1985,7 @@ def frag_proposals():
                     p["decision"] = "pending"
                     st.rerun()
         elif locked and p["decision"] != "pending":
-            md("<div style='font-size:.66rem;color:#7d70a8'>🔒 decision locked — regression/commit already ran on the accepted snapshot</div>")
+            md("<div style='font-size:.66rem;color:#9a8a72'>🔒 decision locked — regression/commit already ran on the accepted snapshot</div>")
 
 
 @st.fragment(run_every=1.0)
@@ -1995,7 +1995,7 @@ def frag_report():
     complete = S["status"] == "complete"
     md("<div class='sec-h'>Run report · evaluation & artifacts</div>")
     if not complete:
-        md("<div class='panel'><div style='font-size:.78rem;color:#8d81b3;margin-bottom:8px'>"
+        md("<div class='panel'><div style='font-size:.78rem;color:#a89880;margin-bottom:8px'>"
            "⏳ Run in flight — the full sealed report (before/after metrics, failure taxonomy, CI gates, audit verification, downloads) "
            "unlocks at commit. Live trajectory below.</div>" + traj_svg(S) + "</div>")
         return
@@ -2009,7 +2009,7 @@ def frag_report():
         ("Rule-fix acceptance", "—", "n/a (suggest-only)" if k["acc"] is None else f"{k['acc']:.0f}%", f"{k['n_acc']}/5"),
         ("Run cost", "$0.00", money(S["spent"]), f"{S['tokens']:,} tok · {S['steps']} steps"),
     ]
-    trs = "".join(f"<tr><td>{esc(a)}</td><td class='mono'>{esc(x)}</td><td class='mono' style='color:#e879f9'>{esc(y)}</td><td class='mono' style='color:#86efac'>{esc(d)}</td></tr>" for a, x, y, d in rows)
+    trs = "".join(f"<tr><td>{esc(a)}</td><td class='mono'>{esc(x)}</td><td class='mono' style='color:#fb923c'>{esc(y)}</td><td class='mono' style='color:#86efac'>{esc(d)}</td></tr>" for a, x, y, d in rows)
     md("<div class='stat-grid'>"
        + f"<div class='mini-stat'><span>Verdict</span><b>{'✅ Loop closed' if S['committed'] else '📋 Suggestions only'}</b></div>"
        + f"<div class='mini-stat'><span>Audit events</span><b>{len(S['audit'])} sealed</b></div>"
@@ -2029,7 +2029,7 @@ def frag_report():
         for t, r in MISS_REASON.items())
     md("<div class='panel' style='margin-top:10px'><div class='sec-h'>Failure taxonomy · why detections missed</div>"
        "<table class='pl-table'><tr><th>Technique</th><th>Root cause</th><th>Outcome</th></tr>" + fail_rows + "</table>"
-       f"<div style='font-size:.72rem;color:#8d81b3;margin-top:8px'>Guardrails exercised: prompt-injection treated as data ({S['injections']}×) · "
+       f"<div style='font-size:.72rem;color:#a89880;margin-top:8px'>Guardrails exercised: prompt-injection treated as data ({S['injections']}×) · "
        f"budget exhaustion checkpoint/resume ({S['holds']}×) · T1485 policy hold · FP gate re-evaluation on constraint edits.</div></div>")
     schema_ok = "✓" if S["strict"] else "⚠ advisory"
     reg_ok = "✓" if S["fixed"] else "— skipped"
@@ -2043,7 +2043,7 @@ def frag_report():
        f"<b style='font-size:.78rem'>{esc(S['model'])} · autonomy: {esc(S['autonomy'])} · bounded steps/tokens · recorded telemetry only · human-gated</b></div></div>")
     md("<div class='panel' style='margin-top:10px'><div class='sec-h'>Append-only audit · hash-chained</div>")
     arows = "".join(f"<div class='audit-row'><span>#{e['i']:03d}</span><span>t={e['t']:.1f}s</span>"
-                    f"<span style='color:#c4b5fd'>{esc(e['actor'])}</span><span>{esc(e['action'])}</span>"
+                    f"<span style='color:#fcd34d'>{esc(e['actor'])}</span><span>{esc(e['action'])}</span>"
                     f"<span class='audit-hash'>{e['hash'][:16]}…</span></div>" for e in S["audit"][-8:])
     md(arows + "</div>")
     if st.button("🔐 Verify hash chain", key="r_verify"):
@@ -2064,7 +2064,7 @@ def frag_report():
 
 
 def footer():
-    md("<div class='foot'><span>🟣 PurpleLoop · sandboxed range</span>"
+    md("<div class='foot'><span>🟠 PurpleLoop · sandboxed range</span>"
        "<span>safe recorded telemetry only — no live payloads</span>"
        "<span>AI system acting · suggest → approve → commit</span>"
        "<span>every decision explainable & hash-chained</span>"
